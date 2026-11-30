@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <openbox_config xmlns="http://openbox.org/3.4/rc">
-  <!-- kiosk: maximize/undecorate every window CCDciel opens -->
+  <!-- kiosk: undecorate every window; only maximize normal top-level
+       windows. Forcing "maximized" on a fixed-size dialog makes Openbox
+       miscalculate its position (it assumes titlebar space that
+       decor=no removed) and crop the window's top edge off-screen. -->
   <desktops>
     <number>1</number>
   </desktops>
@@ -10,9 +13,11 @@
   </theme>
   <applications>
     <application name="*" class="*">
-      <maximized>yes</maximized>
       <decor>no</decor>
       <focus>yes</focus>
+    </application>
+    <application name="*" class="*" type="normal">
+      <maximized>yes</maximized>
     </application>
   </applications>
   <keyboard />
