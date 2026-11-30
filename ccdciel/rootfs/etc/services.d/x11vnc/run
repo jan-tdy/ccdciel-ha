@@ -1,0 +1,15 @@
+#!/usr/bin/with-contenv bashio
+# -localhost: only reachable from inside this container (via noVNC).
+
+bashio::log.info "Waiting for X display..."
+until xdpyinfo -display :1 >/dev/null 2>&1; do
+    sleep 0.3
+done
+
+if [ -n "${VNC_PASSWORD}" ]; then
+    mkdir -p /data/.vnc
+    x11vnc -storepasswd "${VNC_PASSWORD}" /data/.vnc/passwd >/dev/null 2>&1
+    exec x11vnc -display :1 -rfbport 5900 -localhost -forever -shared -quiet -rfbauth /data/.vnc/passwd
+fi
+
+exec x11vnc -display :1 -rfbport 5900 -localhost -forever -shared -quiet -nopw

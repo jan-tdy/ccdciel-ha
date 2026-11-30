@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<openbox_config xmlns="http://openbox.org/3.4/rc">
+  <!-- kiosk: maximize/undecorate every window CCDciel opens -->
+  <desktops>
+    <number>1</number>
+  </desktops>
+  <theme>
+    <name>Clearlooks</name>
+    <keepBorder>no</keepBorder>
+  </theme>
+  <applications>
+    <application name="*" class="*">
+      <maximized>yes</maximized>
+      <decor>no</decor>
+      <focus>yes</focus>
+    </application>
+  </applications>
+  <keyboard />
+  <mouse />
+</openbox_config>

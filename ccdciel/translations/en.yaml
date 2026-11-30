@@ -1,0 +1,41 @@
+configuration:
+  vnc_password:
+    name: VNC password
+    description: >-
+      Optional. Leave empty to rely solely on Home Assistant's ingress login
+      (recommended - no VNC port is exposed to your LAN/WAN either way). Set
+      a password for extra defense-in-depth against other add-on containers
+      on the same host reaching the internal noVNC/x11vnc link directly - it
+      is never embedded in the served page, so the viewer will prompt for it
+      once per browser session instead of connecting automatically. Limited
+      to 8 characters - a hard limit of classic VNC authentication itself,
+      which only uses the first 8 characters of any password.
+  timezone:
+    name: Timezone
+    description: >-
+      Optional IANA timezone (e.g. Europe/Madrid). Leave empty to use Home
+      Assistant's own configured timezone automatically.
+  screen_width:
+    name: Screen width
+    description: Width in pixels of the virtual display CCDciel runs on.
+  screen_height:
+    name: Screen height
+    description: Height in pixels of the virtual display CCDciel runs on.
+  indi_server_host:
+    name: INDI server host
+    description: >-
+      Hostname/IP of the INDI server your equipment is connected to (e.g.
+      your telescope hosting rig). This is only shown to you as a reminder
+      on CCDciel's first run - you still enter it yourself in CCDciel's own
+      Equipment Profile Wizard, exactly as on any normal install.
+  indi_server_port:
+    name: INDI server port
+    description: Port of the INDI server (default 7624).
+  storage_path:
+    name: Capture storage path
+    description: >-
+      Where CCDciel should save captured images. Defaults to /share/ccdciel
+      (visible to Samba/File editor add-ons). To use a USB/network drive
+      instead, mount it under Home Assistant's Settings > System > Storage,
+      then point this at /media/<your mount>/ccdciel. You still set this
+      exact path as the capture folder inside CCDciel's own Preferences.

@@ -1,0 +1,9 @@
+#!/usr/bin/with-contenv bashio
+export DISPLAY=:1
+
+bashio::log.info "Waiting for X display..."
+until xdpyinfo -display :1 >/dev/null 2>&1; do
+    sleep 0.3
+done
+
+exec openbox --config-file /etc/xdg/openbox/rc.xml
