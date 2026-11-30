@@ -1,6 +1,6 @@
 ---
 name: "CCDciel"
-version: "0.1.7"
+version: "0.2.0"
 slug: "ccdciel"
 description: >-
   Runs the genuine CCDciel astronomical capture software (by Patrick
