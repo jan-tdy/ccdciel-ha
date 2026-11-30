@@ -53,7 +53,11 @@ to this one. If you want defense in depth against that scenario (e.g. you
 install third-party add-ons you don't fully trust), set a `vnc_password`
 here - it is never embedded in the page served to the sidebar, so it is a
 real secret: with it set, the viewer prompts you for the password once per
-browser session instead of connecting automatically.
+browser session instead of connecting automatically. Limited to 8
+characters: that's a hard limit of classic VNC's authentication scheme
+itself (x11vnc/the RFB protocol only ever use the first 8 characters of
+any password, silently ignoring the rest) - not a restriction this add-on
+chose, just one it isn't pretending doesn't exist.
 
 ### `timezone`
 

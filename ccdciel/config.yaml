@@ -1,6 +1,6 @@
 ---
 name: "CCDciel"
-version: "0.1.3"
+version: "0.1.4"
 slug: "ccdciel"
 description: >-
   Runs the genuine CCDciel astronomical capture software (by Patrick
@@ -33,7 +33,7 @@ options:
   indi_server_port: 7624
   storage_path: "/share/ccdciel"
 schema:
-  vnc_password: password?
+  vnc_password: password(0,8)?
   timezone: str?
   screen_width: int(640,3840)
   screen_height: int(480,2160)

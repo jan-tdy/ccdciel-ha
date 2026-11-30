@@ -7,7 +7,9 @@ configuration:
       a password for extra defense-in-depth against other add-on containers
       on the same host reaching the internal noVNC/x11vnc link directly - it
       is never embedded in the served page, so the viewer will prompt for it
-      once per browser session instead of connecting automatically.
+      once per browser session instead of connecting automatically. Limited
+      to 8 characters - a hard limit of classic VNC authentication itself,
+      which only uses the first 8 characters of any password.
   timezone:
     name: Timezone
     description: >-
