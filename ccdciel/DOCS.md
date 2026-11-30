@@ -30,7 +30,7 @@ Patrick Chevalley or the CCDciel project.
    desktop install). Enter your INDI server's host/port there - the add-on
    configuration page below is only a reminder of what you typed in, it does
    not configure CCDciel for you.
-3. In CCDciel's **Preferences > Capture** tab, set the save directory to the
+3. In CCDciel's **Preferences > Files** tab, set the capture folder to the
    `storage_path` you configured below (default `/share/ccdciel`).
 
 Everything you configure inside CCDciel itself (profiles, equipment,
@@ -51,7 +51,9 @@ in principle also reach it directly, bypassing ingress. This is inherent to
 how Home Assistant ingress works for every add-on that uses it, not specific
 to this one. If you want defense in depth against that scenario (e.g. you
 install third-party add-ons you don't fully trust), set a `vnc_password`
-here.
+here - it is never embedded in the page served to the sidebar, so it is a
+real secret: with it set, the viewer prompts you for the password once per
+browser session instead of connecting automatically.
 
 ### `timezone`
 

@@ -1,6 +1,6 @@
 #!/usr/bin/with-contenv bashio
 # Virtual X display that everything else (Openbox, x11vnc, CCDciel) draws on.
-source /var/run/s6/container_environment_resolved
+# SCREEN_WIDTH/SCREEN_HEIGHT come from 10-ccdciel.sh via with-contenv.
 
 rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
 

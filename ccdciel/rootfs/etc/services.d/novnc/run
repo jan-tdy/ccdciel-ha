@@ -1,5 +1,4 @@
 #!/usr/bin/with-contenv bashio
-source /var/run/s6/container_environment_resolved
 
 bashio::log.info "Waiting for x11vnc on 127.0.0.1:5900..."
 until (exec 3<>/dev/tcp/127.0.0.1/5900) 2>/dev/null; do
@@ -8,10 +7,13 @@ done
 exec 3>&- 3<&-
 
 NOVNC_ROOT="/usr/share/novnc"
+# Deliberately never put VNC_PASSWORD in this URL: this page is served to
+# anyone who can reach port 6080 at all (ingress goes through it, but so
+# would any other add-on container on the same Docker network) - baking
+# the password in here would hand it to exactly the audience it's meant
+# to keep out. With a password configured, noVNC prompts for it once per
+# browser session instead of auto-filling it.
 PARAMS="autoconnect=1&resize=remote&reconnect=1&show_dot=0&bell=false"
-if [ -n "${VNC_PASSWORD}" ]; then
-    PARAMS="${PARAMS}&password=${VNC_PASSWORD}"
-fi
 
 cat > "${NOVNC_ROOT}/index.html" <<EOF
 <!DOCTYPE html>
