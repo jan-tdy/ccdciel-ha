@@ -1,6 +1,6 @@
 # CCDciel
 
-This add-on packages the official, unmodified **CCDciel** astronomical
+This add-on packages the genuine, unmodified **CCDciel** astronomical
 image-capture application by Patrick Chevalley
 (<https://github.com/pchev/ccdciel>, GPLv3) so it runs inside Home Assistant,
 with its real desktop UI available as a sidebar panel. See `CREDITS.md` in
@@ -57,8 +57,8 @@ browser session instead of connecting automatically.
 
 ### `timezone`
 
-An IANA timezone name, e.g. `Europe/Madrid`. Used for the container clock,
-so capture timestamps and logs match your local time.
+Optional IANA timezone name, e.g. `Europe/Madrid`. Leave empty (the
+default) to use Home Assistant's own configured timezone automatically.
 
 ### `screen_width` / `screen_height`
 

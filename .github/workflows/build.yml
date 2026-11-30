@@ -32,15 +32,11 @@ jobs:
 
       - name: Read add-on version
         id: version
-        run: |
-          version=$(grep -m1 '^version:' ccdciel/config.yaml | sed -E 's/version:\s*"?([^"]+)"?/\1/')
-          echo "version=${version}" >> "$GITHUB_OUTPUT"
+        run: echo "version=$(yq '.version' ccdciel/config.yaml)" >> "$GITHUB_OUTPUT"
 
       - name: Read build_from for this arch
         id: build_from
-        run: |
-          image=$(grep -E "^\s*${{ matrix.arch }}:" ccdciel/build.yaml | sed -E 's/^\s*[a-zA-Z0-9]+:\s*//')
-          echo "image=${image}" >> "$GITHUB_OUTPUT"
+        run: echo "image=$(yq ".build_from.${{ matrix.arch }}" ccdciel/build.yaml)" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3

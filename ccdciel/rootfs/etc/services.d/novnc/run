@@ -7,24 +7,49 @@ done
 exec 3>&- 3<&-
 
 NOVNC_ROOT="/usr/share/novnc"
-# Deliberately never put VNC_PASSWORD in this URL: this page is served to
-# anyone who can reach port 6080 at all (ingress goes through it, but so
-# would any other add-on container on the same Docker network) - baking
-# the password in here would hand it to exactly the audience it's meant
-# to keep out. With a password configured, noVNC prompts for it once per
-# browser session instead of auto-filling it.
+# No VNC_PASSWORD here: this page is reachable by anything that can reach
+# port 6080, not just ingress - baking the password in would hand it to
+# exactly what it's meant to keep out.
 PARAMS="autoconnect=1&resize=remote&reconnect=1&show_dot=0&bell=false"
 
 cat > "${NOVNC_ROOT}/index.html" <<EOF
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="refresh" content="0; url=vnc.html?${PARAMS}">
     <title>CCDciel</title>
+    <style>
+      html, body {
+        height: 100%;
+        margin: 0;
+        background: #111318;
+        color: #e1e1e1;
+        font-family: "Roboto", "Noto Sans", sans-serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+      }
+      .spinner {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 3px solid #2c2f36;
+        border-top-color: #03a9f4;
+        animation: spin 0.8s linear infinite;
+      }
+      a { color: #03a9f4; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
   </head>
   <body>
-    <p>Loading CCDciel&hellip; <a href="vnc.html?${PARAMS}">Click here if nothing happens.</a></p>
+    <div class="spinner"></div>
+    <p>Loading CCDciel&hellip; <a href="vnc.html?${PARAMS}">click here if nothing happens</a>.</p>
   </body>
 </html>
 EOF

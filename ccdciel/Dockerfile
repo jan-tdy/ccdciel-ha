@@ -2,21 +2,15 @@
 ARG BUILD_FROM
 FROM ${BUILD_FROM}
 
-# ---------------------------------------------------------------------------
-# CCDciel is NOT written here. This image only installs the *official*,
-# unmodified ccdciel-qt6 .deb package published by its author, Patrick
-# Chevalley, from his own apt repository, plus a minimal virtual-desktop
-# stack (Xvfb + Openbox + x11vnc + noVNC) to show its real UI inside the
-# Home Assistant ingress panel. See /CREDITS.md in the repo root.
-# ---------------------------------------------------------------------------
+# Installs the genuine ccdciel-qt6 .deb from Patrick Chevalley's own apt repo
+# (no CCDciel source lives in this repo). See /CREDITS.md for attribution.
 
 ENV LANG=C.UTF-8 \
     DEBIAN_FRONTEND=noninteractive \
     HOME=/data \
     DISPLAY=:1
 
-# Patrick Chevalley's apt repository signing key (keyserver.ubuntu.com,
-# key id 8B8B57C1AA716FC2), used for both skychart and ccdciel packages.
+# ap-i.net repo signing key, from keyserver.ubuntu.com
 ARG APINET_KEY_ID=8B8B57C1AA716FC2
 
 RUN set -eux; \

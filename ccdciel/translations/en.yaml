@@ -11,8 +11,8 @@ configuration:
   timezone:
     name: Timezone
     description: >-
-      IANA timezone (e.g. Europe/Madrid) used inside the container, so
-      capture timestamps and logs match your local time.
+      Optional IANA timezone (e.g. Europe/Madrid). Leave empty to use Home
+      Assistant's own configured timezone automatically.
   screen_width:
     name: Screen width
     description: Width in pixels of the virtual display CCDciel runs on.

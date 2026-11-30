@@ -1,8 +1,5 @@
 #!/usr/bin/with-contenv bashio
-# ==============================================================================
-# Resolve add-on options once, persist them for the other s6 services, and
-# prepare the persistent CCDciel home/storage directories.
-# ==============================================================================
+# Resolves add-on options once and hands them to the other services.
 
 CONTENV_DIR="/var/run/s6/container_environment"
 mkdir -p "${CONTENV_DIR}"
@@ -15,18 +12,21 @@ INDI_PORT=$(bashio::config 'indi_server_port')
 STORAGE_PATH=$(bashio::config 'storage_path')
 VNC_PASSWORD=$(bashio::config 'vnc_password')
 
-bashio::log.info "Setting timezone to ${TIMEZONE}"
-if [ -f "/usr/share/zoneinfo/${TIMEZONE}" ]; then
+# Empty option -> use Home Assistant's own configured timezone.
+if [ -z "${TIMEZONE}" ]; then
+    TIMEZONE=$(bashio::info.timezone 2>/dev/null || true)
+fi
+
+if [ -n "${TIMEZONE}" ] && [ -f "/usr/share/zoneinfo/${TIMEZONE}" ]; then
+    bashio::log.info "Setting timezone to ${TIMEZONE}"
     ln -snf "/usr/share/zoneinfo/${TIMEZONE}" /etc/localtime
     echo "${TIMEZONE}" > /etc/timezone
-    # Supervisor injects its own TZ into every add-on container, which (per
-    # glibc rules) takes priority over /etc/localtime for any process that
-    # inherits it. Overwrite it here, via the real s6 container-environment
-    # directory, so every service (with-contenv bashio) picks up the
-    # add-on's own selected timezone, not Supervisor's.
+    # Supervisor's own injected TZ otherwise overrides /etc/localtime for
+    # any process that inherits it - put ours in the real s6
+    # container-environment dir so every with-contenv service gets it.
     printf '%s' "${TIMEZONE}" > "${CONTENV_DIR}/TZ"
 else
-    bashio::log.warning "Unknown timezone '${TIMEZONE}', leaving container default."
+    bashio::log.warning "No usable timezone found ('${TIMEZONE}'), leaving container default."
 fi
 
 bashio::log.info "Preparing persistent CCDciel home at /data"
@@ -37,9 +37,9 @@ bashio::log.info "Preparing capture storage at ${STORAGE_PATH}"
 mkdir -p "${STORAGE_PATH}" || bashio::log.warning "Could not create ${STORAGE_PATH} (check the storage_path option and that /share or /media is mapped)."
 
 cat > /data/ADDON_README.txt <<EOF
-This add-on only packages the official CCDciel application (by Patrick
-Chevalley, https://github.com/pchev/ccdciel) - nothing about CCDciel itself
-was changed. See /CREDITS.md in the add-on repository for full attribution.
+This add-on packages the genuine CCDciel application (by Patrick Chevalley,
+https://github.com/pchev/ccdciel) unmodified. Unofficial packaging - see
+/CREDITS.md in the add-on repository for full attribution.
 
 On first run, use CCDciel's own "Equipment Profile Wizard" (Tools menu, or
 shown automatically on first start) to finish setup:
@@ -60,9 +60,7 @@ Your CCDciel settings/profiles themselves (this file included) live under
 /data, which Home Assistant keeps as this add-on's own persistent storage.
 EOF
 
-# Real s6 container-environment files: with-contenv (the shebang on every
-# service run/cont-init script here) exports these to every process it
-# wraps automatically - no manual "source" needed anywhere else.
+# with-contenv exports these to every service automatically.
 printf '%s' "${SCREEN_WIDTH}" > "${CONTENV_DIR}/SCREEN_WIDTH"
 printf '%s' "${SCREEN_HEIGHT}" > "${CONTENV_DIR}/SCREEN_HEIGHT"
 printf '%s' "${VNC_PASSWORD}" > "${CONTENV_DIR}/VNC_PASSWORD"
