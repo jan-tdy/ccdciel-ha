@@ -55,9 +55,9 @@ Your CCDciel settings/profiles themselves (this file included) live under
 EOF
 
 {
-    echo "export SCREEN_WIDTH='${SCREEN_WIDTH}'"
-    echo "export SCREEN_HEIGHT='${SCREEN_HEIGHT}'"
-    echo "export VNC_PASSWORD='${VNC_PASSWORD}'"
+    printf 'export SCREEN_WIDTH=%q\n' "${SCREEN_WIDTH}"
+    printf 'export SCREEN_HEIGHT=%q\n' "${SCREEN_HEIGHT}"
+    printf 'export VNC_PASSWORD=%q\n' "${VNC_PASSWORD}"
 } > "${ENV_FILE}"
 chmod 600 "${ENV_FILE}"
 
