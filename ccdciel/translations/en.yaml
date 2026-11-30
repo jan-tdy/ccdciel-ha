@@ -3,9 +3,9 @@ configuration:
     name: VNC password
     description: >-
       Optional. Leave empty to rely solely on Home Assistant's ingress login
-      (recommended - no VNC port is exposed outside this container either
-      way). Set a password for extra defense-in-depth on the internal
-      noVNC/x11vnc link.
+      (recommended - no VNC port is exposed to your LAN/WAN either way). Set
+      a password for extra defense-in-depth against other add-on containers
+      on the same host reaching the internal noVNC/x11vnc link directly.
   timezone:
     name: Timezone
     description: >-

@@ -43,9 +43,15 @@ add-on updates.
 ### `vnc_password`
 
 Optional. The sidebar panel is only reachable through Home Assistant's own
-ingress/login - no VNC port is ever exposed outside the container. Setting
-this adds an extra password on the internal noVNC link, for defense in
-depth; leave it empty otherwise.
+ingress/login - no VNC port is ever exposed to your LAN/WAN. Note that, as
+with *any* ingress-based add-on, the Supervisor's ingress proxy itself must
+be able to reach this add-on's internal port over Home Assistant's internal
+add-on network, so another add-on container running on the same host could
+in principle also reach it directly, bypassing ingress. This is inherent to
+how Home Assistant ingress works for every add-on that uses it, not specific
+to this one. If you want defense in depth against that scenario (e.g. you
+install third-party add-ons you don't fully trust), set a `vnc_password`
+here.
 
 ### `timezone`
 

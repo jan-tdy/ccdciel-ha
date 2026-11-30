@@ -1,6 +1,6 @@
 ---
 name: "CCDciel"
-version: "0.1.0"
+version: "0.1.1"
 slug: "ccdciel"
 description: >-
   The official CCDciel astronomical capture software (by Patrick Chevalley),
