@@ -1,6 +1,6 @@
 ---
 name: "CCDciel"
-version: "0.1.7"
+version: "0.2.0"
 slug: "ccdciel"
 description: >-
   Runs the genuine CCDciel astronomical capture software (by Patrick
@@ -20,7 +20,9 @@ panel_icon: mdi:telescope
 panel_title: CCDciel
 hassio_api: false
 hassio_role: default
-host_network: false
+host_network: true
+usb: true
+udev: true
 map:
   - share:rw
   - media:rw

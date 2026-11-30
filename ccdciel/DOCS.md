@@ -22,6 +22,14 @@ Patrick Chevalley or the CCDciel project.
 - It does **not** bundle an INDI server. CCDciel is only a client: point it,
   from inside its own UI, at an INDI server already running on your
   telescope/camera rig (or anywhere reachable on your network).
+- It runs with `host_network: true` (shares the Home Assistant host's
+  network directly, no Docker NAT) so that ASCOM Alpaca's UDP broadcast
+  discovery actually works - behind Docker's normal bridge network,
+  broadcast/multicast traffic never reaches your real LAN. `usb: true` and
+  `udev: true` are also enabled for USB device visibility, in case you want
+  to plug equipment directly into the Home Assistant host in the future;
+  CCDciel itself still has no bundled INDI/ASCOM drivers to use USB
+  directly today - see **Known limitations**.
 
 ## First run
 
@@ -42,22 +50,20 @@ add-on updates.
 
 ### `vnc_password`
 
-Optional. The sidebar panel is only reachable through Home Assistant's own
-ingress/login - no VNC port is ever exposed to your LAN/WAN. Note that, as
-with *any* ingress-based add-on, the Supervisor's ingress proxy itself must
-be able to reach this add-on's internal port over Home Assistant's internal
-add-on network, so another add-on container running on the same host could
-in principle also reach it directly, bypassing ingress. This is inherent to
-how Home Assistant ingress works for every add-on that uses it, not specific
-to this one. If you want defense in depth against that scenario (e.g. you
-install third-party add-ons you don't fully trust), set a `vnc_password`
-here - it is never embedded in the page served to the sidebar, so it is a
-real secret: with it set, the viewer prompts you for the password once per
-browser session instead of connecting automatically. Limited to 8
-characters: that's a hard limit of classic VNC's authentication scheme
-itself (x11vnc/the RFB protocol only ever use the first 8 characters of
-any password, silently ignoring the rest) - not a restriction this add-on
-chose, just one it isn't pretending doesn't exist.
+**Strongly recommended now that `host_network: true` is enabled.** Unlike a
+normal ingress-only add-on, this container's noVNC port (6080) binds
+directly on the Home Assistant host's real network interface - not behind
+Docker's usual NAT - so it is reachable to anyone on your LAN who tries
+`http://<your-ha-host>:6080`, not just through Home Assistant's own
+ingress/login. Set a password here to actually gate that. It is never
+embedded in the page served to the sidebar, so it is a real secret: with it
+set, the viewer prompts you for the password once per browser session
+instead of connecting automatically. Limited to 8 characters: that's a hard
+limit of classic VNC's authentication scheme itself (x11vnc/the RFB
+protocol only ever use the first 8 characters of any password, silently
+ignoring the rest) - not a restriction this add-on chose, just one it isn't
+pretending doesn't exist. If your LAN itself isn't trusted, don't rely on
+this alone.
 
 ### `timezone`
 
@@ -88,9 +94,12 @@ path as the capture folder inside CCDciel's own Preferences.
 ## Known limitations
 
 - Only `amd64` and `aarch64` are supported.
-- This add-on is a client only; it does not discover or manage USB
-  equipment directly plugged into the Home Assistant host - use a remote
-  INDI server for that.
+- This add-on is a client only; even with `usb`/`udev` access enabled, it
+  has no bundled INDI/ASCOM drivers to actually talk to USB-connected
+  equipment itself - use a remote INDI/Alpaca server for that.
+- `host_network: true` means this add-on's noVNC port is reachable to
+  anyone on your LAN, not just through Home Assistant ingress - set
+  `vnc_password` if that matters to you.
 - Because CCDciel is a full desktop application rendered over VNC, it needs
   noticeably more CPU/RAM than a typical Home Assistant add-on, especially
   on a Raspberry Pi.
