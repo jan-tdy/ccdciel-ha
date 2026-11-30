@@ -24,7 +24,7 @@ if [ -n "${TIMEZONE}" ] && [ -f "/usr/share/zoneinfo/${TIMEZONE}" ]; then
     # Supervisor's own injected TZ otherwise overrides /etc/localtime for
     # any process that inherits it - put ours in the real s6
     # container-environment dir so every with-contenv service gets it.
-    printf '%s' "${TIMEZONE}" > "${CONTENV_DIR}/TZ"
+    printf '%s\n' "${TIMEZONE}" > "${CONTENV_DIR}/TZ"
 else
     bashio::log.warning "No usable timezone found ('${TIMEZONE}'), leaving container default."
 fi
@@ -60,10 +60,13 @@ Your CCDciel settings/profiles themselves (this file included) live under
 /data, which Home Assistant keeps as this add-on's own persistent storage.
 EOF
 
-# with-contenv exports these to every service automatically.
-printf '%s' "${SCREEN_WIDTH}" > "${CONTENV_DIR}/SCREEN_WIDTH"
-printf '%s' "${SCREEN_HEIGHT}" > "${CONTENV_DIR}/SCREEN_HEIGHT"
-printf '%s' "${VNC_PASSWORD}" > "${CONTENV_DIR}/VNC_PASSWORD"
+# with-contenv exports these to every service automatically. A trailing
+# newline matters: a truly empty (0-byte) file means "unset" to s6, not
+# "set to empty string", which would leave e.g. VNC_PASSWORD undefined
+# (and crash any script referencing it under bashio's `set -u`).
+printf '%s\n' "${SCREEN_WIDTH}" > "${CONTENV_DIR}/SCREEN_WIDTH"
+printf '%s\n' "${SCREEN_HEIGHT}" > "${CONTENV_DIR}/SCREEN_HEIGHT"
+printf '%s\n' "${VNC_PASSWORD}" > "${CONTENV_DIR}/VNC_PASSWORD"
 chmod 600 "${CONTENV_DIR}/VNC_PASSWORD"
 
 bashio::log.info "CCDciel add-on initialised (INDI target: ${INDI_HOST:-<unset>}:${INDI_PORT}, storage: ${STORAGE_PATH})"
