@@ -45,6 +45,7 @@ RUN set -eux; \
         fonts-dejavu-core \
         tzdata \
         gosu \
+        numlockx \
     ; \
     apt-get purge -y wget gnupg; \
     apt-get autoremove -y; \
