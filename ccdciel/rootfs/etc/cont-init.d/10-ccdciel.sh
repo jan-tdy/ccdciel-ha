@@ -12,6 +12,22 @@ INDI_PORT=$(bashio::config 'indi_server_port')
 STORAGE_PATH=$(bashio::config 'storage_path')
 VNC_PASSWORD=$(bashio::config 'vnc_password')
 
+# With host_network enabled, noVNC is reachable to anyone on the LAN, not
+# just through Home Assistant's ingress login - never run it with -nopw.
+# If the user hasn't set a password, generate one and persist it across
+# restarts, instead of silently defaulting to no authentication at all.
+GEN_PW_FILE="/data/.vnc_generated_password"
+if [ -z "${VNC_PASSWORD}" ]; then
+    if [ -f "${GEN_PW_FILE}" ]; then
+        VNC_PASSWORD=$(cat "${GEN_PW_FILE}")
+    else
+        VNC_PASSWORD=$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 8)
+        printf '%s' "${VNC_PASSWORD}" > "${GEN_PW_FILE}"
+        chmod 600 "${GEN_PW_FILE}"
+    fi
+    bashio::log.warning "No vnc_password set - generated one automatically: ${VNC_PASSWORD} (also in /data/.vnc_generated_password). Set your own vnc_password option to change it."
+fi
+
 # Empty option -> use Home Assistant's own configured timezone.
 if [ -z "${TIMEZONE}" ]; then
     TIMEZONE=$(bashio::info.timezone 2>/dev/null || true)
@@ -64,6 +80,8 @@ under /media), and survive add-on restarts and updates.
 
 Your CCDciel settings/profiles themselves (this file included) live under
 /data, which Home Assistant keeps as this add-on's own persistent storage.
+
+VNC password for the sidebar panel: $([ -f "${GEN_PW_FILE}" ] && echo "${VNC_PASSWORD} (auto-generated - set your own vnc_password option to change it)" || echo "set via the vnc_password option")
 EOF
 
 # with-contenv exports these to every service automatically. A trailing
