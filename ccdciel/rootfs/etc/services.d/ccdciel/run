@@ -1,7 +1,6 @@
 #!/usr/bin/with-contenv bashio
-# Launches the real, official, unmodified /usr/bin/ccdciel binary installed
-# from Patrick Chevalley's ccdciel-qt6 package. Nothing about CCDciel's own
-# code runs differently here than on a normal Linux desktop install.
+# CCDciel refuses to run as root (its own safety check), so this drops to
+# the unprivileged "ccdciel" user created in the Dockerfile via gosu.
 export HOME=/data
 export DISPLAY=:1
 export XDG_CONFIG_HOME=/data/.config
@@ -13,4 +12,4 @@ until xdpyinfo -display :1 >/dev/null 2>&1; do
 done
 
 cd /data
-exec /usr/bin/ccdciel
+exec gosu ccdciel /usr/bin/ccdciel

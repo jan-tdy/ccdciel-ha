@@ -44,11 +44,13 @@ RUN set -eux; \
         libgl1 \
         fonts-dejavu-core \
         tzdata \
+        gosu \
     ; \
     apt-get purge -y wget gnupg; \
     apt-get autoremove -y; \
     apt-get clean; \
-    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+    rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*; \
+    useradd --uid 1000 --home-dir /data --shell /usr/sbin/nologin --no-create-home ccdciel
 
 COPY rootfs /
 
