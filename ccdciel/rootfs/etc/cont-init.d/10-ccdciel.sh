@@ -32,9 +32,15 @@ fi
 bashio::log.info "Preparing persistent CCDciel home at /data"
 mkdir -p /data/.config /data/.cache
 chmod 700 /data/.config /data/.cache
+# CCDciel itself runs as the unprivileged "ccdciel" user (see services.d/ccdciel/run).
+chown -R ccdciel:ccdciel /data
 
 bashio::log.info "Preparing capture storage at ${STORAGE_PATH}"
-mkdir -p "${STORAGE_PATH}" || bashio::log.warning "Could not create ${STORAGE_PATH} (check the storage_path option and that /share or /media is mapped)."
+if mkdir -p "${STORAGE_PATH}"; then
+    chown -R ccdciel:ccdciel "${STORAGE_PATH}"
+else
+    bashio::log.warning "Could not create ${STORAGE_PATH} (check the storage_path option and that /share or /media is mapped)."
+fi
 
 cat > /data/ADDON_README.txt <<EOF
 This add-on packages the genuine CCDciel application (by Patrick Chevalley,
