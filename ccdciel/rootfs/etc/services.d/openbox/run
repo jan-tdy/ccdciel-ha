@@ -6,4 +6,9 @@ until xdpyinfo -display :1 >/dev/null 2>&1; do
     sleep 0.3
 done
 
+# Force NumLock on: Xvfb starts with it off, which is why numpad keys
+# sent through noVNC don't type digits (the client and server modifier
+# state disagree about what a numpad key means).
+numlockx on
+
 exec openbox --config-file /etc/xdg/openbox/rc.xml
