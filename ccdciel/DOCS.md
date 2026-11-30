@@ -1,0 +1,84 @@
+# CCDciel
+
+This add-on packages the official, unmodified **CCDciel** astronomical
+image-capture application by Patrick Chevalley
+(<https://github.com/pchev/ccdciel>, GPLv3) so it runs inside Home Assistant,
+with its real desktop UI available as a sidebar panel. See `CREDITS.md` in
+the repository root for full attribution and licensing details. This is an
+**unofficial** packaging - it is not produced, reviewed or endorsed by
+Patrick Chevalley or the CCDciel project.
+
+## What this add-on does, and does not, do
+
+- It does **not** contain any CCDciel source code. At build time, the
+  Dockerfile adds Patrick Chevalley's own apt repository
+  (`vega.ap-i.net/apt`, signed with his published GPG key) and installs the
+  official `ccdciel-qt6` `.deb` package from it, exactly as the
+  [official installation instructions](https://www.ap-i.net/ccdciel/en/documentation/installation_on_ubuntu)
+  describe for Debian/Ubuntu.
+- It runs that official binary (`/usr/bin/ccdciel`) on a small virtual
+  desktop (Xvfb + Openbox, kiosk-style: one maximized, undecorated window)
+  and streams it into the Home Assistant sidebar over noVNC, via ingress.
+- It does **not** bundle an INDI server. CCDciel is only a client: point it,
+  from inside its own UI, at an INDI server already running on your
+  telescope/camera rig (or anywhere reachable on your network).
+
+## First run
+
+1. Start the add-on and open it from the Home Assistant sidebar.
+2. CCDciel's own **Equipment Profile Wizard** appears (same as on a normal
+   desktop install). Enter your INDI server's host/port there - the add-on
+   configuration page below is only a reminder of what you typed in, it does
+   not configure CCDciel for you.
+3. In CCDciel's **Preferences > Capture** tab, set the save directory to the
+   `storage_path` you configured below (default `/share/ccdciel`).
+
+Everything you configure inside CCDciel itself (profiles, equipment,
+sequences, capture path, etc.) is saved under `/data`, which Home Assistant
+keeps as this add-on's own persistent storage, so it survives restarts and
+add-on updates.
+
+## Configuration
+
+### `vnc_password`
+
+Optional. The sidebar panel is only reachable through Home Assistant's own
+ingress/login - no VNC port is ever exposed outside the container. Setting
+this adds an extra password on the internal noVNC link, for defense in
+depth; leave it empty otherwise.
+
+### `timezone`
+
+An IANA timezone name, e.g. `Europe/Madrid`. Used for the container clock,
+so capture timestamps and logs match your local time.
+
+### `screen_width` / `screen_height`
+
+Resolution of the virtual display CCDciel runs on. 1600x900 fits most
+browser/tablet windows comfortably; increase it if you want more screen
+space for FITS previews, sequence editors, etc.
+
+### `indi_server_host` / `indi_server_port`
+
+Just a convenience reminder shown on first run (see above) - not applied
+automatically. Point this at the INDI server your mount/camera/focuser are
+connected to.
+
+### `storage_path`
+
+Where captured images should be kept. Defaults to `/share/ccdciel`, which
+is visible to other add-ons (e.g. Samba, File editor) through Home
+Assistant's `/share`. To use an external USB or network drive instead, add
+it under **Settings > System > Storage** in Home Assistant first, then set
+this to `/media/<your mount name>/ccdciel`. Either way, set the exact same
+path as the capture folder inside CCDciel's own Preferences.
+
+## Known limitations
+
+- Only `amd64` and `aarch64` are supported.
+- This add-on is a client only; it does not discover or manage USB
+  equipment directly plugged into the Home Assistant host - use a remote
+  INDI server for that.
+- Because CCDciel is a full desktop application rendered over VNC, it needs
+  noticeably more CPU/RAM than a typical Home Assistant add-on, especially
+  on a Raspberry Pi.

@@ -1,0 +1,16 @@
+#!/usr/bin/with-contenv bashio
+# Launches the real, official, unmodified /usr/bin/ccdciel binary installed
+# from Patrick Chevalley's ccdciel-qt6 package. Nothing about CCDciel's own
+# code runs differently here than on a normal Linux desktop install.
+export HOME=/data
+export DISPLAY=:1
+export XDG_CONFIG_HOME=/data/.config
+export XDG_CACHE_HOME=/data/.cache
+
+bashio::log.info "Waiting for X display..."
+until xdpyinfo -display :1 >/dev/null 2>&1; do
+    sleep 0.3
+done
+
+cd /data
+exec /usr/bin/ccdciel

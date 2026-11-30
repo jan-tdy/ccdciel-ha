@@ -1,0 +1,31 @@
+#!/usr/bin/with-contenv bashio
+source /var/run/s6/container_environment_resolved
+
+bashio::log.info "Waiting for x11vnc on 127.0.0.1:5900..."
+until (exec 3<>/dev/tcp/127.0.0.1/5900) 2>/dev/null; do
+    sleep 0.3
+done
+exec 3>&- 3<&-
+
+NOVNC_ROOT="/usr/share/novnc"
+PARAMS="autoconnect=1&resize=remote&reconnect=1&show_dot=0&bell=false"
+if [ -n "${VNC_PASSWORD}" ]; then
+    PARAMS="${PARAMS}&password=${VNC_PASSWORD}"
+fi
+
+cat > "${NOVNC_ROOT}/index.html" <<EOF
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url=vnc.html?${PARAMS}">
+    <title>CCDciel</title>
+  </head>
+  <body>
+    <p>Loading CCDciel&hellip; <a href="vnc.html?${PARAMS}">Click here if nothing happens.</a></p>
+  </body>
+</html>
+EOF
+
+bashio::log.info "Starting noVNC on :6080"
+exec websockify --web="${NOVNC_ROOT}" 0.0.0.0:6080 127.0.0.1:5900

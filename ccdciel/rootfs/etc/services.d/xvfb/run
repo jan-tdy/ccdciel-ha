@@ -1,0 +1,7 @@
+#!/usr/bin/with-contenv bashio
+# Virtual X display that everything else (Openbox, x11vnc, CCDciel) draws on.
+source /var/run/s6/container_environment_resolved
+
+rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+
+exec Xvfb :1 -screen 0 "${SCREEN_WIDTH}x${SCREEN_HEIGHT}x24" -ac -nolisten tcp

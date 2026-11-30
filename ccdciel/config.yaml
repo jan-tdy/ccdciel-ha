@@ -1,0 +1,41 @@
+---
+name: "CCDciel"
+version: "0.1.0"
+slug: "ccdciel"
+description: >-
+  The official CCDciel astronomical capture software (by Patrick Chevalley),
+  packaged to run in Home Assistant with its full desktop UI in the sidebar.
+url: "https://github.com/jan-tdy/ccdciel-ha"
+arch:
+  - amd64
+  - aarch64
+init: false
+image: "ghcr.io/jan-tdy/ccdciel-ha-{arch}"
+startup: application
+boot: manual
+ingress: true
+ingress_port: 6080
+panel_icon: mdi:telescope
+panel_title: CCDciel
+hassio_api: false
+hassio_role: default
+host_network: false
+map:
+  - share:rw
+  - media:rw
+options:
+  vnc_password: ""
+  timezone: "Europe/Madrid"
+  screen_width: 1600
+  screen_height: 900
+  indi_server_host: ""
+  indi_server_port: 7624
+  storage_path: "/share/ccdciel"
+schema:
+  vnc_password: password?
+  timezone: str
+  screen_width: int(640,3840)
+  screen_height: int(480,2160)
+  indi_server_host: str?
+  indi_server_port: port
+  storage_path: str

@@ -1,0 +1,19 @@
+#!/usr/bin/with-contenv bashio
+# x11vnc only binds to 127.0.0.1: it is reached exclusively through the
+# noVNC/websockify service in this same container, which Home Assistant's
+# ingress proxies after its own authentication - there is no VNC port
+# exposed outside the container.
+source /var/run/s6/container_environment_resolved
+
+bashio::log.info "Waiting for X display..."
+until xdpyinfo -display :1 >/dev/null 2>&1; do
+    sleep 0.3
+done
+
+if [ -n "${VNC_PASSWORD}" ]; then
+    mkdir -p /data/.vnc
+    x11vnc -storepasswd "${VNC_PASSWORD}" /data/.vnc/passwd >/dev/null 2>&1
+    exec x11vnc -display :1 -rfbport 5900 -localhost -forever -shared -quiet -noxdamage -rfbauth /data/.vnc/passwd
+fi
+
+exec x11vnc -display :1 -rfbport 5900 -localhost -forever -shared -quiet -noxdamage -nopw

@@ -1,0 +1,3 @@
+#!/usr/bin/with-contenv bashio
+# Avoid a tight restart loop if CCDciel exits/crashes repeatedly.
+sleep 2

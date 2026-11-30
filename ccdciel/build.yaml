@@ -1,0 +1,11 @@
+---
+build_from:
+  amd64: ghcr.io/home-assistant/amd64-base-debian:trixie
+  aarch64: ghcr.io/home-assistant/aarch64-base-debian:trixie
+labels:
+  org.opencontainers.image.title: CCDciel
+  org.opencontainers.image.description: >-
+    Home Assistant add-on packaging of the official CCDciel astronomical
+    capture software by Patrick Chevalley.
+  org.opencontainers.image.source: https://github.com/jan-tdy/ccdciel-ha
+  org.opencontainers.image.licenses: GPL-3.0-or-later
