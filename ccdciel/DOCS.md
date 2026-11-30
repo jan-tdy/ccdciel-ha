@@ -50,20 +50,21 @@ add-on updates.
 
 ### `vnc_password`
 
-**Strongly recommended now that `host_network: true` is enabled.** Unlike a
-normal ingress-only add-on, this container's noVNC port (6080) binds
-directly on the Home Assistant host's real network interface - not behind
-Docker's usual NAT - so it is reachable to anyone on your LAN who tries
-`http://<your-ha-host>:6080`, not just through Home Assistant's own
-ingress/login. Set a password here to actually gate that. It is never
-embedded in the page served to the sidebar, so it is a real secret: with it
-set, the viewer prompts you for the password once per browser session
-instead of connecting automatically. Limited to 8 characters: that's a hard
-limit of classic VNC's authentication scheme itself (x11vnc/the RFB
-protocol only ever use the first 8 characters of any password, silently
-ignoring the rest) - not a restriction this add-on chose, just one it isn't
-pretending doesn't exist. If your LAN itself isn't trusted, don't rely on
-this alone.
+Optional - but note why it matters here. With `host_network: true`, this
+container's noVNC port (6080) binds directly on the Home Assistant host's
+real network interface, not behind Docker's usual NAT, so it's reachable to
+anyone on your LAN who tries `http://<your-ha-host>:6080`, not just through
+Home Assistant's own ingress/login. Because of that, if you leave this
+empty, the add-on **generates a random 8-character password itself** on
+first start (logged as a warning, and written to `/data/ADDON_README.txt`
+and `/data/.vnc_generated_password`) rather than running with no password
+at all. Set your own here if you want to choose or change it. It is never
+embedded in the page served to the sidebar, so it's a real secret: the
+viewer prompts you for it once per browser session instead of connecting
+automatically. Limited to 8 characters either way - a hard limit of classic
+VNC's authentication scheme itself (x11vnc/the RFB protocol only ever use
+the first 8 characters of any password). If your LAN itself isn't trusted,
+don't rely on this alone.
 
 ### `timezone`
 
@@ -98,8 +99,9 @@ path as the capture folder inside CCDciel's own Preferences.
   has no bundled INDI/ASCOM drivers to actually talk to USB-connected
   equipment itself - use a remote INDI/Alpaca server for that.
 - `host_network: true` means this add-on's noVNC port is reachable to
-  anyone on your LAN, not just through Home Assistant ingress - set
-  `vnc_password` if that matters to you.
+  anyone on your LAN, not just through Home Assistant ingress - an
+  auto-generated password protects it by default if you don't set your
+  own `vnc_password` (see above).
 - Because CCDciel is a full desktop application rendered over VNC, it needs
   noticeably more CPU/RAM than a typical Home Assistant add-on, especially
   on a Raspberry Pi.

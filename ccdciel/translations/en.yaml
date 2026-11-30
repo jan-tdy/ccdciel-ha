@@ -2,13 +2,15 @@ configuration:
   vnc_password:
     name: VNC password
     description: >-
-      Strongly recommended: with host_network enabled, this add-on's noVNC
-      port is reachable to anyone on your LAN, not just through Home
-      Assistant's ingress login. Set a password to actually gate it - it is
-      never embedded in the served page, so the viewer will prompt for it
-      once per browser session instead of connecting automatically. Limited
-      to 8 characters - a hard limit of classic VNC authentication itself,
-      which only uses the first 8 characters of any password.
+      Optional. With host_network enabled, this add-on's noVNC port is
+      reachable to anyone on your LAN, not just through Home Assistant's
+      ingress login - leave this empty and the add-on generates a random
+      password itself (logged, and saved to
+      /data/.vnc_generated_password) rather than running with none. Set
+      your own here to choose or change it. Never embedded in the served
+      page, so the viewer prompts for it once per browser session instead
+      of connecting automatically. Limited to 8 characters either way - a
+      hard limit of classic VNC authentication itself.
   timezone:
     name: Timezone
     description: >-
