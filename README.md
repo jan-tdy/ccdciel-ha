@@ -48,13 +48,6 @@ third-party attribution and licenses.
 - `.github/workflows/build.yml` - CI that builds and publishes multi-arch
   images to `ghcr.io/jan-tdy/ccdciel-ha-{amd64,aarch64}`.
 
-## Publishing your own build (maintainer notes)
-
-The CI workflow pushes to GHCR under this repository's own `GITHUB_TOKEN`.
-The first time it runs, go to the resulting package's settings on GitHub
-and set its visibility to **public** - otherwise Home Assistant Supervisor
-(which pulls anonymously) won't be able to download the image.
-
 ## License
 
 This repository's own code (Dockerfile, add-on configuration, service
